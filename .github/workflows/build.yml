@@ -1,0 +1,25 @@
+name: Build Victory-Neo EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --release --locked -p victory
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: victory-neo-windows-exe
+          path: target/release/victory.exe
